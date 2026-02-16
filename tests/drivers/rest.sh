@@ -103,7 +103,7 @@ check_rest_expected_header_error() {
   status_message=$(echo "$status_line" | cut -d' ' -f3- | tr -d '\r')
   log 5 "status code: $status_code, status message: $status_message"
   if [ "$2" != "$status_code" ]; then
-    log 2 "expected curl response '$2', was '$status_code'"
+    log 2 "expected curl response '$2', was '$status_code' ($(echo -n "$result"))"
     return 1
   fi
   if [ "$status_message" != "$3" ]; then
