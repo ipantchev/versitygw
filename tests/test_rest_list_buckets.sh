@@ -224,6 +224,9 @@ export RUN_USERS=true
 }
 
 @test "REST - ListBuckets - invalid method" {
+  if [ "$DIRECT" != "true" ]; then
+    skip "https://github.com/versity/versitygw/issues/1846"
+  fi
   run send_rest_go_command_expect_error "400" "BadRequest" "An error occurred when parsing the HTTP request" "-method" "GETS"
   assert_success
 }

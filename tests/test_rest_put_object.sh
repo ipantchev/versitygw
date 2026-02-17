@@ -24,6 +24,7 @@ source ./tests/drivers/head_object/head_object_rest.sh
 source ./tests/drivers/list_object_versions/list_object_versions_rest.sh
 source ./tests/drivers/put_object/put_object_rest.sh
 source ./tests/util/util_public_access_block.sh
+source ./tests/util/util_time.sh
 source ./tests/drivers/get_object/get_object_rest.sh
 
 test_file="test_file"
