@@ -46,18 +46,23 @@ get_bucket_cors_check_404_header_and_bucket_name() {
 }
 
 check_cors_response_data() {
-  if ! check_param_count_v2 "data file" 1 $#; then
+  if ! check_param_count_v2 "data file, allowed origin, allowed method one, allowed method two" 4 $#; then
     return 1
   fi
-  if ! check_xml_element "$1" "$allowed_origin" "CORSConfiguration" "CORSRule" "AllowedOrigin"; then
+  local data_file="$1"
+  local allowed_origin="$2"
+  local allowed_method_one="$3"
+  local allowed_method_two="$4"
+  
+  if ! check_xml_element "$data_file" "$allowed_origin" "CORSConfiguration" "CORSRule" "AllowedOrigin"; then
     log 2 "error checking for allowed origin value of '$allowed_origin'"
     return 1
   fi
-  if ! check_if_element_exists "$1" "$allowed_method_one" "CORSConfiguration" "CORSRule" "AllowedMethod"; then
+  if ! check_if_element_exists "$data_file" "$allowed_method_one" "CORSConfiguration" "CORSRule" "AllowedMethod"; then
     log 2 "error checking if allowed method '$allowed_method_one' exists"
     return 1
   fi
-  if ! check_if_element_exists "$1" "$allowed_method_two" "CORSConfiguration" "CORSRule" "AllowedMethod"; then
+  if ! check_if_element_exists "$data_file" "$allowed_method_two" "CORSConfiguration" "CORSRule" "AllowedMethod"; then
     log 2 "error checking if allowed method '$allowed_method_two' exists"
     return 1
   fi
@@ -76,7 +81,7 @@ get_bucket_cors_check_valid_data() {
     log 2 "error sending PutBucketCors go command"
     return 1
   fi
-  if ! send_rest_go_command_callback "200" "check_cors_response_data" "-query" "cors" "-bucketName" "$1"; then
+  if ! send_rest_go_command_callback "200" "check_cors_response_data" "-query" "cors" "-bucketName" "$1" -- "$allowed_origin" "$allowed_method_one" "$allowed_method_two"; then
     log 2 "error sending GetCors command or checking response"
     return 1
   fi
