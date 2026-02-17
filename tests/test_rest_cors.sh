@@ -22,6 +22,9 @@ source ./tests/drivers/get_bucket_cors/get_bucket_cors_rest.sh
 source ./tests/setup.sh
 
 @test "REST - GetCors - correct content-type, and returns bucket name" {
+  if [ "$DIRECT" == "true" ]; then
+    skip "https://github.com/versity/versitygw/issues/1842"
+  fi
   run get_bucket_name "$BUCKET_ONE_NAME"
   assert_success
   bucket_name=$output

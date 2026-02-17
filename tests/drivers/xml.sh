@@ -53,8 +53,8 @@ check_for_empty_element() {
   fi
 
   # shellcheck disable=SC2068
-  if ! build_xpath_string_for_element ${@:2}; then
-    log 2 "error building XPath search string"
+  if ! xpath=$(build_xpath_string_for_element ${@:2} 2>&1); then
+    log 2 "error building XPath search string: $xpath"
     return 1
   fi
   if ! get_xml_data "$1" "$1.xml"; then
@@ -74,7 +74,7 @@ get_element() {
     return 1
   fi
 
-  if ! build_xpath_string_for_element "${@:2}"; then
+  if ! xpath=$(build_xpath_string_for_element "${@:2}" 2>&1); then
     log 2 "error building XPath search string"
     return 1
   fi
